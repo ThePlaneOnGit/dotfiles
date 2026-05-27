@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+#
+# Name: Worst bashrc in history
+#
+# Author: Beluga (GitHub: ThePlaneOnGit)
+# Date: Sometime in 2013
+# License: GNU General Public Lisence Version 3
+# File: bash_profile
+#
+# Usage:
+#	 Required:
+#	 	bash ( https://www.github.com/zsh-users/zsh )
+#
+
+# Sets up local path
+setpath(){
+	# Sets up JavaScript Bun and its Completions
+	[[ -f "$HOME/.bun/_bun" && -f "$HOME/.bun/bin" ]] && \
+		export BUN_INSTALL="$HOME/.bun" && \
+		export PATH="$BUN_INSTALL/bin:$PATH" && \
+	       	source "$BUN_INSTALL/_bun"
+	
+	#Sets up Rust Cargo
+	[[ -f "$HOME/.cargo/bin" ]] && \
+		export CARGO_INSTALL="$HOME/.cargo" && \
+		export PATH="$CARGO_INSTALL/bin:$PATH"
+
+	export PATH="$HOME/bin:/usr/local/bin:$PATH"
+}
+setpath
+
+if [[ -x $(command -v vim) ]]; then 
+	export EDITOR="command vim"
+elif [[ -x $(command -v nvim) ]]; then
+	export EDITOR="command nvim"
+elif [[ -x $(command -v vi) ]]; then
+	export EDITOR="command vi"
+else
+	printf "\x1b[31m%s\x1b[0m\n" "No Text Editor Found" >&2
+	return 1
+fi

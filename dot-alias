@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+#
+# Name: Worst bashrc in history
+#
+# Author: Beluga (GitHub: ThePlaneOnGit)
+# Date: Sometime in 2026 (Revamped My .bashrc)
+# License: GNU General Public Lisence Version 3
+# File: alias
+#
+# Usage:
+#	 Required:
+#		bash
+#
+#	 Suggested:
+#		 batcat
+#		 zoxide
+#		 fzf
+#		 the-fuck
+
+find_editor(){
+	[[ -x $(command -v vim) ]]         &&\
+		EDITOR=$(command -v vim)   ||\
+	[[ -x $(command -v nvim) ]]        &&\
+		EDITOR=$(command -v nvim)  ||\
+	[[ -x $(command -v vi) ]]          &&\
+		EDITOR=$(command -v vi)    ||\
+	[[ -x $(command -v emacs) ]]       &&\
+		EDITOR=$(command -v emacs) ||\
+	(( 1 == 1 ))                       &&\
+		printf "\x1b[31m%s\x1b[0m" "NO TEXT EDITOR FOUND" >&2 &&\
+		return 1
+	return 0
+}
+
+
+alias  ls="ls --color=always"     
+alias   l="ls -l"   
+alias  la="ls -a"  
+alias lla="ls -la"
+
+# Makes all vi-based editors lead to default one (Also adds :q for when running terminal in nvim)
+[[ -z "$EDITOR" ]]  &&\
+	find_editor
+
+[[ -n "$EDITOR" ]]           &&\
+	alias nvim="$EDITOR" &&\
+	alias  vim="$EDITOR" &&\
+	alias   vi="$EDITOR" &&\
+	alias   :q="exit"    ||\
+	return 1
+
+[[ -x $(command -v flatpak) ]]                                                 &&\
+	alias polymc="$(command -v flatpak) run org.polymc.PolyMC"             &&\
+	alias heroic="$(command -v flatpak) run com.heroicgameslauncher.hgl"   &&\
+	alias vesktop="$(command -v flatpak) run dev.vencord.Vesktop"
+
+# More Aliases (And Functuions)
+alias    clear='printf "\x1b[H\x1b[2J"'
+alias    where='type -a'
+alias        n='yes n'
+alias        y='yes'
+alias whereami='pwd'
+
+[[ -x $(command -v batcat) ]] &&\
+	alias bat="batcat"
+
+[[ -x $(command -v neofetch) ]]                                            &&\
+	alias       logo="neofetch --logo"                                 &&\
+	alias small-logo="neofetch --logo --ascii_distro debian_small"     &&\
+	alias      stats="neofetch --stdout"
+
+[[ -x $(command -v ccal) ]] &&\
+		alias cal="ccal --no-color"
+
+alias conf="$EDITOR ~/.bashrc; wait;  source ~/.bashrc"
+
+echomul(){
+	for Arg in $@; do
+		echo $Arg;
+	done
+}
