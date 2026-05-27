@@ -1,2 +1,11 @@
-# .bash
-My Bash Dotfiles
+Files (prefixed with dot-):
+	bashrc       : Main Bash Config
+	prompt       : Prompt Styling
+	alias        : Command Aliases
+	brew.sh      : Brew Package Manager Setup
+	fzfrc        : Fuzzy Finder Config
+	bash_logout  : Bash Logout Script
+	bash_profile : Bash Profile Configuration
+
+Installation:
+	To install correctly run: `stow --stow --dotfiles .`
