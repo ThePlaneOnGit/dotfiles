@@ -24,9 +24,8 @@ PROMPT_CMD(){
         err_len=$(stringlen $err)
     local chr_len=0
     local chr=""
-    [[ -n $debian_chroot ]] &&\
-        chr="\x1b[48;2;58;58;58m$debian_chroot\x1b[0m" &&\
-        chr_len=$(stringlen $chr)
+    chr="\x1b[48;2;58;58;58m${debian_chroot:+($debian_chroot)}\x1b[0m" &&\
+    chr_len=$(stringlen $chr)
     (($os_len + $user_len + $err_len + $file_len + $chr_len > $COLUMNS)) &&\
         echo "Too Much Data To Store"
     local all="$user$os$file$err$chr\x1b[0m"
