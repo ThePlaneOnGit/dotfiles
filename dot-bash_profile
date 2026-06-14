@@ -9,7 +9,12 @@
 #
 # Usage:
 #	 Required:
-#	 	bash ( https://www.github.com/zsh-users/zsh )
+#	 	bash
+#
+#	 Suggested:
+#	 	cargo
+#	 	bun
+#	 	x11
 #
 
 # Sets up local path
@@ -18,24 +23,30 @@ setpath(){
 	[[ -f "$HOME/.bun/_bun" && -f "$HOME/.bun/bin" ]] && \
 		export BUN_INSTALL="$HOME/.bun" && \
 		export PATH="$BUN_INSTALL/bin:$PATH" && \
-	       	source "$BUN_INSTALL/_bun"
-	
-	#Sets up Rust Cargo
+				source "$BUN_INSTALL/_bun"
+
+	# Sets up Rust Cargo
 	[[ -f "$HOME/.cargo/bin" ]] && \
 		export CARGO_INSTALL="$HOME/.cargo" && \
 		export PATH="$CARGO_INSTALL/bin:$PATH"
 
 	export PATH="$HOME/bin:/usr/local/bin:$PATH"
+
+	[ -d "$HOME/bin" ] && PATH="$HOME/bin:$PATH"
+
+	[ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH"
+
 }
 setpath
 
-if [[ -x $(command -v vim) ]]; then 
-	export EDITOR="command vim"
-elif [[ -x $(command -v nvim) ]]; then
-	export EDITOR="command nvim"
-elif [[ -x $(command -v vi) ]]; then
-	export EDITOR="command vi"
-else
-	printf "\x1b[31m%s\x1b[0m\n" "No Text Editor Found" >&2
-	return 1
-fi
+
+. "$HOME/.local/bin/env"
+source .env
+
+[ $(tty) == "/dev/tty1" ] && which startx 2>&1 >/dev/null && startx
+
+EDITOR=$(which vim)
+
+CDPATH="~:~/Documents/Code"
+
+[ -n $BASH ] && . .bashrc

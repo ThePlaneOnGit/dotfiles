@@ -19,23 +19,24 @@
 
 find_editor(){
 	[[ -x $(command -v vim) ]]         &&\
-		EDITOR=$(command -v vim)   ||\
+		EDITOR=$(command -v vim)   &&\
+		return 0
 	[[ -x $(command -v nvim) ]]        &&\
-		EDITOR=$(command -v nvim)  ||\
+		EDITOR=$(command -v nvim)  &&\
+		return 0
 	[[ -x $(command -v vi) ]]          &&\
-		EDITOR=$(command -v vi)    ||\
+		EDITOR=$(command -v vi)    &&\
+		return 0
 	[[ -x $(command -v emacs) ]]       &&\
-		EDITOR=$(command -v emacs) ||\
-	(( 1 == 1 ))                       &&\
-		printf "\x1b[31m%s\x1b[0m" "NO TEXT EDITOR FOUND" >&2 &&\
-		return 1
+		EDITOR=$(command -v emacs) &&\
+		return 0
 	return 0
 }
 
 
-alias  ls="ls --color=always"     
-alias   l="ls -l"   
-alias  la="ls -a"  
+alias  ls="ls --color=always"
+alias   l="ls -l"
+alias  la="ls -a"
 alias lla="ls -la"
 
 # Makes all vi-based editors lead to default one (Also adds :q for when running terminal in nvim)
@@ -46,8 +47,7 @@ alias lla="ls -la"
 	alias nvim="$EDITOR" &&\
 	alias  vim="$EDITOR" &&\
 	alias   vi="$EDITOR" &&\
-	alias   :q="exit"    ||\
-	return 1
+	alias   :q="exit"
 
 [[ -x $(command -v flatpak) ]]                                                 &&\
 	alias polymc="$(command -v flatpak) run org.polymc.PolyMC"             &&\

@@ -16,11 +16,11 @@
 #		 zoxide
 #		 fzf
 #		 the-fuck
+#		 command-not-found
 
 source ~/.fzfrc
 source ~/.brew.sh
 source ~/.alias
-source ~/.bash_profile
 source ~/.prompt
 
 [[ -x $(command -v zoxide) ]] && eval $(zoxide init bash)
@@ -29,3 +29,4 @@ source ~/.prompt
 [[ $PS1 && ! ${BASH_COMPLETION_VERSINFO:-} &&
 	-f /usr/share/bash-completion/bash_completion ]] &&
 		source /usr/share/bash-completion/bash_completion
+BASH_RC_LOADED=true

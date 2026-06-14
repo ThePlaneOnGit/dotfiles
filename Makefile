@@ -1,5 +1,5 @@
 all:
-	stow -R --dotfiles .
+	stow -S --dotfiles .
 
 clean:
 	stow -D --dotfiles .

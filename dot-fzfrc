@@ -1,20 +1,30 @@
 #!/usr/bin/env bash
+#
+# Name: Worst bashrc in history
+#
+# Author: Beluga (GitHub: ThePlaneOnGit)
+# Date: Sometime in 2026 (Revamped My .bashrc)
+# License: GNU General Public Lisence Version 3
+# File: bashrc
+#
+# Usage:
+#	 Required:
+#		bash
+#
+#	 Suggested:
+#	 	fzf
 
-main(){
-	export    FZF_DEFAULT_OPTS="--style='minimal' \
-	       	--info=hidden \
-	       	--gap-line='-' \
-		--border=none \
-		--padding=0 \
-		--pointer='>' \
-		--no-color \
-		--highlight-line \
-		--cycle" 
-	export FZF_DEFAULT_COMMAND="rg -uu \
-		--files \
-		-H"
-	return 0
-} 
+which fzf 2>&1 >/dev/null || return 0
 
-main
-
+export FZF_DEFAULT_OPTS="--style='minimal' \
+	--info=hidden \
+	--gap-line='-' \
+	--border=none \
+	--padding=0 \
+	--pointer='>' \
+	--no-color \
+	--highlight-line \
+	--cycle"
+export FZF_DEFAULT_COMMAND="rg -uu \
+	--files \
+	-H"

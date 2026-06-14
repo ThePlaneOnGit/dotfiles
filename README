@@ -1,11 +1,14 @@
 Files (prefixed with dot-):
 	bashrc       : Main Bash Config
+	bash_logout  : Bash Logout Script
+	bash_profile : Bash Profile Configuration
 	prompt       : Prompt Styling
 	alias        : Command Aliases
 	brew.sh      : Brew Package Manager Setup
 	fzfrc        : Fuzzy Finder Config
-	bash_logout  : Bash Logout Script
-	bash_profile : Bash Profile Configuration
+	tmux.conf    : Tmux Configuration
+	vim          : Vim Config Files
+
 
 Installation:
-	To install correctly run: `stow --stow --dotfiles .`
+	To install correctly run: `make clean all`
