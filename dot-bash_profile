@@ -17,36 +17,27 @@
 #	 	x11
 #
 
+source "$HOME/.local/bin/env"
+source .env
+
 # Sets up local path
 setpath(){
-	# Sets up JavaScript Bun and its Completions
-	[[ -f "$HOME/.bun/_bun" && -f "$HOME/.bun/bin" ]] && \
-		export BUN_INSTALL="$HOME/.bun" && \
-		export PATH="$BUN_INSTALL/bin:$PATH" && \
-				source "$BUN_INSTALL/_bun"
+	[[ -f $CARGO_HOME ]] && \
+		export PATH="$CARGO_HOME/bin:$PATH"
+	[[ -f $GO_PATH ]] && \
+		export PATH="$GO_PATH/bin:$PATH"
 
-	# Sets up Rust Cargo
-	[[ -f "$HOME/.cargo/bin" ]] && \
-		export CARGO_INSTALL="$HOME/.cargo" && \
-		export PATH="$CARGO_INSTALL/bin:$PATH"
-
-	export PATH="$HOME/bin:/usr/local/bin:$PATH"
+	export PATH="/usr/local/bin:$PATH"
 
 	[ -d "$HOME/bin" ] && PATH="$HOME/bin:$PATH"
-
 	[ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH"
 
 }
-setpath
-
-
-. "$HOME/.local/bin/env"
-source .env
-
-[ $(tty) == "/dev/tty1" ] && which startx 2>&1 >/dev/null && startx
-
-EDITOR=$(which vim)
-
-CDPATH="~:~/Documents/Code"
 
 [ -n $BASH ] && . .bashrc
+
+setpath
+
+[ $(tty) == "/dev/tty1" ] && which startx 2>&1 >/dev/null && exec startx
+
+CDPATH="~:~/Documents/Code"

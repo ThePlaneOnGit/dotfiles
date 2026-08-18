@@ -39,6 +39,10 @@ alias   l="ls -l"
 alias  la="ls -a"
 alias lla="ls -la"
 
+mc(){
+	polymc $@ 2>&1 >/dev/null | : &
+}
+
 # Makes all vi-based editors lead to default one (Also adds :q for when running terminal in nvim)
 [[ -z "$EDITOR" ]]  &&\
 	find_editor
@@ -46,8 +50,7 @@ alias lla="ls -la"
 [[ -n "$EDITOR" ]]           &&\
 	alias nvim="$EDITOR" &&\
 	alias  vim="$EDITOR" &&\
-	alias   vi="$EDITOR" &&\
-	alias   :q="exit"
+	alias   vi="$EDITOR"
 
 [[ -x $(command -v flatpak) ]]                                                 &&\
 	alias polymc="$(command -v flatpak) run org.polymc.PolyMC"             &&\
@@ -55,8 +58,9 @@ alias lla="ls -la"
 	alias vesktop="$(command -v flatpak) run dev.vencord.Vesktop"
 
 # More Aliases (And Functuions)
+alias       :q="exit"
 alias    clear='printf "\x1b[H\x1b[2J"'
-alias    where='type -a'
+alias    which='type -a'
 alias        n='yes n'
 alias        y='yes'
 alias whereami='pwd'

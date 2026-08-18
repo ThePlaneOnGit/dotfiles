@@ -12,33 +12,16 @@
 #		bash
 
 PS1=":"
-stringlen(){
-    local string=$1
-    local stripped="${string//[![:print:]]/}"
-    echo "${#stripped}"
-    return ${#stripped}
-}
-
 PROMPT_CMD(){
     local exit_stat=$?
     local user="\x1b[48;2;58;58;58m $USER \x1b[0m"
-    local user_len=$(stringlen $user)
-    local os="\x1b[48;2;78;78;78m $(uname -n) \e[0m"
-    local os_len=$(stringlen $os)
+    local os="\x1b[48;2;78;78;78m $HOSTNAME \x1b[0m"
+    local file="\x1b[48;2;38;38;38m $PWD \x1b[0m"
     local err="\x1b[0m"
-    local file="\x1b[48;2;38;38;38m ${PWD/$HOME/~} "
-    local file_len=$(stringlen $file)
-    local err=""
-    local err_len=0
     (($exit_stat != 0)) &&\
-        err="\x1b[48;2;255;175;95m\x1b[38;2;28;28;28m $exit_stat \x1b[0m" &&\
-        err_len=$(stringlen $err)
-    local chr_len=0
+        err="\x1b[48;2;255;175;95m\x1b[38;2;28;28;28m $exit_stat \x1b[0m"
     local chr=""
-    chr="\x1b[48;2;58;58;58m${debian_chroot:+($debian_chroot)}\x1b[0m" &&\
-    chr_len=$(stringlen $chr)
-    (($os_len + $user_len + $err_len + $file_len + $chr_len > $COLUMNS)) &&\
-        echo "Too Much Data To Store"
+    chr="\x1b[48;2;58;58;58m${debian_chroot:+($debian_chroot)}\x1b[0m"
     local all="$user$os$file$err$chr\x1b[0m"
     printf "$all\n"
 }

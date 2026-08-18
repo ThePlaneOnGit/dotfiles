@@ -29,4 +29,5 @@ source ~/.prompt
 [[ $PS1 && ! ${BASH_COMPLETION_VERSINFO:-} &&
 	-f /usr/share/bash-completion/bash_completion ]] &&
 		source /usr/share/bash-completion/bash_completion
+
 BASH_RC_LOADED=true

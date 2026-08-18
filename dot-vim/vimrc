@@ -20,11 +20,12 @@ call plug#begin('~/.vim/vim-plug')
 	Plug 'Eliot00/auto-pairs'
 	Plug 'sheerun/vim-polyglot'
 	Plug 'christoomey/vim-tmux-navigator'
+	Plug 'tpope/vim-fugitive'
 
 call plug#end()
 
 
-set nu relativenumber modeline
+set nu relativenumber modeline hlsearch incsearch ts=6 sts=0 noexpandtab cursorline
 syntax on
 
 colorscheme desert "This Makes Wildcharm Not A Flashbang
@@ -34,13 +35,9 @@ let g:tmuxline_powerline_separators = 0
 let g:airline#extensions#tabline#enabled = 1
 let g:airline_powerline_fonts = 0
 let g:airline_theme='minimalist'
-let g:ale_linters = {
-\  'bash': [],
-\  'sh': [],
-\  'c': [],
-\  'py': [],
-\  'rust': ['analyzer'],
-\}
+let g:ale_linters = { 'bash': [], 'sh': [], 'c': [], 'py': [], 'rust': ['analyzer']}
+
+highlight clear Identifier
 
 nnoremap <C-J> <C-W>j
 nnoremap <C-K> <C-W>k
